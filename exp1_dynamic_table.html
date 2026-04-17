@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Staff Info</title>
+    </head>
+    <body>
+        <h4>Employee Details</h4>
+        <button onclick="add()">Add Entry</button>
+        <table border="1" width="40%" id="table">
+            <tr>
+                <th>Employee Name</th>
+                <th>Age</th>
+                <th>Role</th>
+                <th>Action</th>
+            </tr>
+        </table>
+        <script>
+            function add(){
+                var table = document.getElementById("table");
+                var row = table.insertRow();
+                var name = row.insertCell(0);
+                var age = row.insertCell(1);
+                var role = row.insertCell(2);
+                var action = row.insertCell(3);
+                
+                name.innerHTML = "<input type='text'>";
+                age.innerHTML = "<input type='number'>";
+                role.innerHTML = "<input type='text'>";
+                action.innerHTML = "<button onclick='del(this)'>Delete Row</button>";
+            }
+            function del(btn){
+                let curr = btn.parentNode.parentNode;
+                curr.remove(); 
+            }
+        </script>
+    </body>
+</html>

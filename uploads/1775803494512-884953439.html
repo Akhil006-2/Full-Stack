@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+    <h3>Event Handler Demo</h3>
+
+    <div id="box" 
+         onclick="clickMsg()" 
+         onmouseover="overMsg()" 
+         onmouseleave="leftMsg()" >
+         Interact with me!
+    </div>
+    <br>
+    <input type="text" id="keyInput" 
+           onkeydown="downMsg()" 
+           onkeyup="upMsg()" 
+           placeholder="Type something here">
+    <p id="status">Status: Waiting...</p>
+    <script>
+        var statusText = document.getElementById('status');
+
+        function clickMsg() {
+            statusText.innerText = "Status: Mouse Clicked!";
+        }
+        function overMsg() {
+            statusText.innerText = "Status: Mouse Entered!";
+            document.getElementById('box').style.background = "yellow";
+        }
+
+        function leftMsg() {
+            statusText.innerText = "Status: Mouse Left!";
+            document.getElementById('box').style.background = "lightgrey";
+        }
+        function downMsg() {
+            statusText.innerText = "Status: Key Pressed Down";
+        }
+
+        function upMsg() {
+            statusText.innerText = "Status: Key Released (KeyUp)";
+        }
+    </script>
+
+</body>
+</html>

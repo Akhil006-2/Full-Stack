@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+    <form id="regForm">
+        <h4>Register</h4>
+        <table border="1" width="40%">
+            <tr>
+                <td>Username</td>
+                <td><input type="text" id="uname"></td>
+            </tr>
+            <tr>
+                <td>Email</td>
+                <td><input type="text" id="email"></td>
+            </tr>
+            <tr>
+                <td>Phone</td>
+                <td><input type="text" id="phone"></td>
+            </tr>
+            <tr>
+                <td>Gender</td>
+                <td>
+                    <input type="radio" name="gender" value="Male"> Male
+                    <input type="radio" name="gender" value="Female"> Female
+                </td>
+            </tr>
+            <tr>
+                <td>Department</td>
+                <td>
+                    <select id="dept">
+                        <option value="">Select Dept</option>
+                        <option value="IT">IT</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td>Languages</td>
+                <td>
+                    <input type="checkbox" name="lang" value="English"> English
+                    <input type="checkbox" name="lang" value="Tamil"> Tamil
+                </td>
+            </tr>
+            <tr>
+                <td>Address</td>
+                <td><textarea id="address" rows="2"></textarea></td>
+            </tr>
+            <tr>
+                <td>Password</td>
+                <td><input type="password" id="pass"></td>
+            </tr>
+            <tr>
+                <td colspan="2">
+                    <button type="button" onclick="validate()">Submit Form</button>
+                </td>
+            </tr>
+        </table>
+    </form>
+
+    <script>
+        function validate() {
+            var uname = document.getElementById('uname').value;
+            var email = document.getElementById('email').value;
+            var phone = document.getElementById('phone').value;
+            var dept = document.getElementById('dept').value;
+            var address = document.getElementById('address').value;
+            var pass = document.getElementById('pass').value;
+            var gender = document.querySelector('input[name="gender"]:checked');
+            var langs = document.querySelectorAll('input[name="lang"]:checked');
+
+            var eRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            var pRegex = /^[0-9]{10}$/;
+            var passRegex = /^.{8,}$/;
+
+            if (uname == "" || !eRegex.test(email) || !pRegex.test(phone) || !gender || dept == "" || langs.length == 0 || address == "" || !passRegex.test(pass)) {
+                alert("Check your inputs!");
+            } else {
+                alert("Success!");
+                document.getElementById('regForm').reset();
+            }
+        }
+    </script>
+
+</body>
+</html>
