@@ -4,7 +4,7 @@ const mongoose = require("mongoose");
 const app = express();
 const PORT = 3000;
 
-mongoose.connect("mongodb+srv://akhilg24csd_db_user:lZZaRRi98wGzQ0YM@cluster0.ppak6fi.mongodb.net/myDB")
+mongoose.connect("mongodb+srv://akhilg24csd_db_user:<your password>.ppak6fi.mongodb.net/myDB")
 .then(() => console.log("MongoDB Connected"))
 .catch(err => console.log(err));
 
